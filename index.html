@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planes Diego y Paola</title><meta name="theme-color" content="#ffffff"><style>
+/* white, one ink color, one accent; single mobile column */
+:root{--ink:#111;--mut:#777;--line:#ececec;--bg:#fff;--soft:#f6f6f6;--acc:#1a56ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.w{max-width:520px;margin:0 auto;padding:24px 18px 110px}
+h1{font-size:26px;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:14px;margin:0 0 18px;font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:22px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;margin-bottom:-1px;font-size:15px;color:var(--mut);white-space:nowrap}
+.nav button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 4px}.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 12px;font-size:13px;color:var(--mut);white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.view{display:flex;gap:6px;margin:14px 0 2px}.view button{border:0;background:none;color:var(--mut);font-size:14px;padding:4px 10px;border-radius:8px}.view button.on{background:var(--soft);color:var(--ink);font-weight:600}
+.row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid #c9c9c9;border-radius:50%;margin:1px 0 0;flex:none;display:grid;place-content:center;background:#fff}
+.row input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}.row input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.b{flex:1;min-width:0}.p{font-weight:600;overflow-wrap:anywhere}.row.d .p{text-decoration:line-through;color:var(--mut);font-weight:400}
+.m{font-size:13px;color:var(--mut);margin-top:2px}
+.fd{margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12px;padding:3px 6px;color:var(--mut)}
+.x{border:0;background:none;color:#bbb;font-size:22px;line-height:1;padding:0 4px}.x:hover{color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+.bar>*{flex:1;max-width:250px}
+.btn{border:1px solid var(--ink);border-radius:12px;padding:13px;font-size:15px;font-weight:600;text-align:center;text-decoration:none;background:#fff;color:var(--ink)}
+.btn.pri{background:var(--ink);color:#fff}.btn.wa{background:#25d366;border-color:#25d366;color:#052e16}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center;z-index:5}.sheet.on{display:flex}
+.f{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;max-height:90vh;overflow:auto}
+.f h2{margin:0;font-size:18px}.f p{margin:0;color:var(--mut);font-size:13px}
+.f input,.f select,
+.f .r{display:flex;gap:10px}.f .r>*{flex:1}
+.cn{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;font-weight:600}.cn button{border:0;background:none;font-size:22px;padding:2px 12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cal .h{font-size:12px;color:var(--mut);text-align:center;padding:4px 0}
+.day{aspect-ratio:1;border:0;background:none;border-radius:50%;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-variant-numeric:tabular-nums}
+.day.on{background:var(--ink);color:#fff}.day.td{box-shadow:inset 0 0 0 1.5px var(--acc)}.day.has::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc)}.day.on.has::after{background:#fff}
+.e{color:var(--mut);text-align:center;padding:36px 0;font-size:14px}.lbl{font-weight:600;margin:18px 0 0}
+.st{color:var(--mut)}.st.off{color:#c0392b}.lk{font-size:13px}</style></head><body><div id="root"></div><script>
+var DEFAULT_ID='planesdp7q3k9x2m5w8e4r1t6y',API='https://textdb.dev/api/data/',LS='planes_dp_v2',LSID='planes_dp_id',TIPOS=['Restaurante','Película','Actividad'],PL={Restaurante:'Restaurantes',Película:'Películas',Actividad:'Actividades'};
+var SEED=[{"id": "s1", "t": "Restaurante", "p": "Chulada de maíz prieto \"La famosísima\"", "d": "Reel que mandó Diego", "k": "Antojitos", "f": "", "h": false, "u": 1}, {"id": "s2", "t": "Restaurante", "p": "Marquesita", "d": "Reel de @foodie_gdl", "k": "Antojitos", "f": "", "h": false, "u": 1}, {"id": "s3", "t": "Restaurante", "p": "Macaby Pastrys", "d": "Rollos de canela (reel @macabypastrys)", "k": "Panadería y postres", "f": "", "h": false, "u": 1}, {"id": "s4", "t": "Restaurante", "p": "Tragones pero felices", "d": "Postre verde (reel, 2 dic)", "k": "Postres", "f": "", "h": false, "u": 1}, {"id": "s5", "t": "Restaurante", "p": "Tamal con elote", "d": "Lugar por definir", "k": "Antojitos", "f": "", "h": false, "u": 1}, {"id": "s6", "t": "Película", "p": "Close (2022)", "d": "Reel @moviesnfilmz", "k": "Drama", "f": "", "h": false, "u": 1}, {"id": "s7", "t": "Película", "p": "La sociedad de los poetas muertos (1989)", "d": "Reel @moviesnfilmz", "k": "Drama", "f": "", "h": false, "u": 1}, {"id": "s8", "t": "Película", "p": "La tumba de las luciérnagas (1988)", "d": "Reel @moviesnfilmz", "k": "Animación", "f": "", "h": false, "u": 1}, {"id": "s9", "t": "Película", "p": "Memorias de un asesino (2003)", "d": "Reel @moviesnfilmz", "k": "Thriller", "f": "", "h": false, "u": 1}, {"id": "s10", "t": "Película", "p": "Réquiem por un sueño (2000)", "d": "Reel @moviesnfilmz", "k": "Drama", "f": "", "h": false, "u": 1}, {"id": "s11", "t": "Película", "p": "La increíble vida de Walter Mitty (2013)", "d": "Reel @moviesnfilmz", "k": "Aventura", "f": "", "h": false, "u": 1}, {"id": "s12", "t": "Película", "p": "The Truman Show (1998)", "d": "Reel @moviesnfilmz", "k": "Drama", "f": "", "h": false, "u": 1}, {"id": "s13", "t": "Película", "p": "Sin novedad en el frente (2022)", "d": "Reel @moviesnfilmz", "k": "Bélica", "f": "", "h": false, "u": 1}, {"id": "s14", "t": "Película", "p": "No matarás (1988)", "d": "Reel @moviesnfilmz", "k": "Drama", "f": "", "h": false, "u": 1}, {"id": "s15", "t": "Película", "p": "Cuestión de tiempo (2013)", "d": "Reel @moviesnfilmz", "k": "Romance", "f": "", "h": false, "u": 1}, {"id": "s16", "t": "Película", "p": "Mi vecino gruñón", "d": "", "k": "Comedia", "f": "", "h": false, "u": 1}, {"id": "s17", "t": "Actividad", "p": "Interstellar con orquesta", "d": "", "k": "Música", "f": "2026-12-06", "h": false, "u": 1}, {"id": "s18", "t": "Actividad", "p": "Teatro Degollado", "d": "", "k": "Teatro", "f": "", "h": false, "u": 1}, {"id": "s19", "t": "Actividad", "p": "El Cascanueces", "d": "", "k": "Teatro", "f": "", "h": false, "u": 1}, {"id": "s20", "t": "Actividad", "p": "Caravaggio en el MUSA", "d": "", "k": "Museo", "f": "", "h": false, "u": 1}, {"id": "s21", "t": "Actividad", "p": "Cenote de Cuquío", "d": "", "k": "Naturaleza", "f": "", "h": false, "u": 1}, {"id": "s22", "t": "Actividad", "p": "Lago del cráter en Nayarit", "d": "", "k": "Naturaleza", "f": "", "h": false, "u": 1}, {"id": "s23", "t": "Actividad", "p": "Bici en La Primavera", "d": "", "k": "Aire libre", "f": "", "h": false, "u": 1}, {"id": "s24", "t": "Actividad", "p": "Nación del Juego", "d": "", "k": "Juegos", "f": "", "h": false, "u": 1}, {"id": "s25", "t": "Actividad", "p": "Altar en Tlaquepaque", "d": "", "k": "Paseo", "f": "", "h": false, "u": 1}, {"id": "s26", "t": "Actividad", "p": "Promoción de palomitas en Cinépolis", "d": "Llevar un recipiente", "k": "Cine", "f": "", "h": false, "u": 1}];
+var S={items:SEED},tab='Todo',cat='',view='lista',cm=new Date(),sel='',status='conectando',dirty=false,busy=false,timer=null,BID='';
+try{var sv=JSON.parse(localStorage.getItem(LS)||'null');if(sv&&sv.items)S=sv}catch(e){}
+var hm=/[#&]b=([A-Za-z0-9_-]{8,64})/.exec(location.hash||'');BID=hm?hm[1]:'';if(!BID){try{BID=localStorage.getItem(LSID)||''}catch(e){}}if(!BID)BID=DEFAULT_ID;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function uid(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function live(){return S.items.filter(function(i){return !i.x})}
+function touch(i){i.u=Date.now()}
+function fd(f){if(!f)return'';return new Date(f+'T00:00').toLocaleDateString('es-MX',{day:'numeric',month:'short'})}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function vis(i){return !i.x&&(tab=='Todo'||i.t==tab)&&(!cat||i.k==cat)}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.setItem(LSID,BID)}catch(e){}}
+function merge(rem){var ch=false;if(!Array.isArray(rem))return false;var by={};S.items.forEach(function(i){by[i.id]=i});
+ rem.forEach(function(r){if(!r||!r.id||TIPOS.indexOf(r.t)<0)return;var l=by[r.id];if(!l){S.items.push(r);by[r.id]=r;ch=true}else if((r.u||0)>(l.u||0)){Object.keys(l).forEach(function(k){delete l[k]});Object.keys(r).forEach(function(k){l[k]=r[k]});ch=true}});return ch}
+function setStatus(s){if(s!==status){status=s;var e=document.getElementById('st');if(e)paintStatus(e)}}
+function paintStatus(e){e.className='st'+(status=='error'?' off':'');e.textContent=status=='ok'?'Sincronizado':status=='error'?'Sin conexión, se guardó en este teléfono':'Conectando…'}
+function get(){return fetch(API+BID).then(function(r){if(!r.ok)throw r.status;return r.text()}).then(function(t){if(!t||!t.trim())return {items:[]};try{return JSON.parse(t)}catch(e){throw 'bad'}})}
+function put(){return fetch(API+BID,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({items:S.items})}).then(function(r){if(!r.ok)throw r.status})}
+function sync(){if(busy)return;busy=true;get().then(function(o){var ch=merge(o&&o.items);persist();if(ch)render();return (dirty||ch)?put():0}).then(function(){dirty=false;setStatus('ok')}).catch(function(){setStatus('error')}).then(function(){busy=false})}
+function save(){persist();dirty=true;render();clearTimeout(timer);timer=setTimeout(sync,500)}
+function shareUrl(){return location.href.split('#')[0]+(BID!==DEFAULT_ID?'#b='+BID:'')}
+function waText(){var o=['*Planes Diego y Paola*'];TIPOS.forEach(function(t){var l=live().filter(function(i){return i.t==t&&!i.h});if(l.length){o.push('','*'+PL[t]+'*');l.forEach(function(i){o.push('• '+i.p+(i.k?' ['+i.k+']':'')+(i.f?' ('+fd(i.f)+')':''))})}});return o.join('\n')}
+function wa(t){return 'https://wa.me/?text='+encodeURIComponent(t)}
+function modal(build){var sh=el('div','sheet on');sh.onclick=function(e){if(e.target===sh)sh.remove()};var f=el('div','f');build(f,function(){sh.remove()});sh.appendChild(f);document.body.appendChild(sh)}
+function addForm(){modal(function(f,close){f.appendChild(el('h2','','Agregar plan'));
+ var s=el('select');TIPOS.forEach(function(t){var o=el('option','',t);o.value=t;if(t==(tab=='Todo'?'Restaurante':tab))o.selected=true;s.appendChild(o)});
+ var p=el('input');p.placeholder='¿Qué plan?';var k=el('input');k.placeholder='Categoría (tacos, carne, italiana, comedia…)';k.setAttribute('list','kl');var dl=el('datalist');dl.id='kl';
+ function fill(){dl.textContent='';var seen={};live().forEach(function(i){if(i.t==s.value&&i.k&&!seen[i.k]){seen[i.k]=1;var o=el('option');o.value=i.k;dl.appendChild(o)}})}s.onchange=fill;fill();
+ var d=el('input');d.placeholder='Detalle o enlace (opcional)';var c=el('input');c.type='date';c.title='Fecha (opcional)';
+ var r=el('div','r');var ca=el('button','btn','Cancelar');ca.onclick=close;var ok=el('button','btn pri','Guardar');ok.onclick=function(){if(!p.value.trim())return;S.items.push({id:uid(),t:s.value,p:p.value.trim(),d:d.value.trim(),k:k.value.trim(),f:c.value,h:false,u:Date.now()});close();save()};
+ r.appendChild(ca);r.appendChild(ok);[s,p,k,dl,d,c,r].forEach(function(n){f.appendChild(n)})})}
+function shareForm(){modal(function(f,close){f.appendChild(el('h2','','Compartir'));
+ f.appendChild(el('p','','Quien abra este enlace ve y edita la misma lista al mismo tiempo. Cualquiera con el enlace puede modificarla.'));
+ var a=el('a','btn wa','Enviar enlace por WhatsApp');a.href=wa('Nuestros planes (restaurantes, películas y actividades). Abre y edita aquí:\n'+shareUrl());a.target='_blank';a.rel='noopener';f.appendChild(a);
+ var u=el('input');u.value=shareUrl();u.readOnly=true;u.onfocus=function(){u.select()};f.appendChild(u);
+ var b=el('a','btn','Enviar la lista como texto');b.href=wa(waText());b.target='_blank';b.rel='noopener';f.appendChild(b);
+ var c=el('button','btn','Cerrar');c.onclick=close;f.appendChild(c)})}
+function calView(w){var y=cm.getFullYear(),mo=cm.getMonth(),today=iso(new Date());
+ var n=el('div','cn');var pv=el('button','','‹');pv.setAttribute('aria-label','Mes anterior');pv.onclick=function(){cm=new Date(y,mo-1,1);render()};var nx=el('button','','›');nx.setAttribute('aria-label','Mes siguiente');nx.onclick=function(){cm=new Date(y,mo+1,1);render()};
+ var tt=new Date(y,mo,1).toLocaleDateString('es-MX',{month:'long',year:'numeric'});n.appendChild(pv);n.appendChild(el('span','',tt.charAt(0).toUpperCase()+tt.slice(1)));n.appendChild(nx);w.appendChild(n);
+ var g=el('div','cal');['L','M','M','J','V','S','D'].forEach(function(x){g.appendChild(el('div','h',x))});
+ var lead=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();for(var k=0;k<lead;k++)g.appendChild(el('div'));
+ for(var dd=1;dd<=days;dd++){(function(dd){var key=iso(new Date(y,mo,dd)),has=S.items.some(function(i){return i.f==key&&vis(i)});
+  var b=el('button','day'+(key==sel?' on':'')+(key==today?' td':'')+(has?' has':''),String(dd));b.onclick=function(){sel=(sel==key?'':key);render()};g.appendChild(b)})(dd)}
+ w.appendChild(g);
+ if(sel){w.appendChild(el('div','lbl','Planes del '+fd(sel)));var l=S.items.filter(function(i){return i.f==sel&&vis(i)});if(!l.length)w.appendChild(el('div','e','Nada agendado ese día.'));
+  l.forEach(function(i){var d=el('div','row'+(i.h?' d':''));var b=el('div','b');b.appendChild(el('div','p',i.p));b.appendChild(el('div','m',i.k||i.t));d.appendChild(b);w.appendChild(d)})}
+ var und=S.items.filter(function(i){return !i.f&&!i.h&&vis(i)}).length;w.appendChild(el('div','e',und+' planes sin fecha. Ponles fecha en la Lista.'))}
+function render(){var r=document.getElementById('root');r.textContent='';var w=el('div','w');
+ var L0=live(),pend=L0.filter(function(i){return !i.h}).length;w.appendChild(el('h1','','Planes Diego y Paola'));
+ var sub=el('p','sub',pend+' pendientes · '+(L0.length-pend)+' hechos · ');var st=el('span');st.id='st';paintStatus(st);sub.appendChild(st);w.appendChild(sub);
+ var nav=el('div','nav');['Todo'].concat(TIPOS).forEach(function(t){var b=el('button',t==tab?'on':'',t=='Todo'?'Todo':PL[t]);b.onclick=function(){tab=t;cat='';render()};nav.appendChild(b)});w.appendChild(nav);
+ var cs=[];L0.forEach(function(i){if((tab=='Todo'||i.t==tab)&&i.k&&cs.indexOf(i.k)<0)cs.push(i.k)});cs.sort();
+ if(cs.length>1){var cb=el('div','chips');[''].concat(cs).forEach(function(k){var b=el('button','chip'+(k==cat?' on':''),k||'Todas');b.onclick=function(){cat=k;render()};cb.appendChild(b)});w.appendChild(cb)}
+ var vw=el('div','view');[['lista','Lista'],['cal','Calendario']].forEach(function(v){var b=el('button',v[0]==view?'on':'',v[1]);b.onclick=function(){view=v[0];render()};vw.appendChild(b)});w.appendChild(vw);
+ if(view=='cal')calView(w);else{
+  var L=S.items.filter(vis).sort(function(a,b){return a.h-b.h});if(!L.length)w.appendChild(el('div','e','Nada por aquí. Agrega un plan.'));
+  L.forEach(function(i){var d=el('div','row'+(i.h?' d':''));var c=el('input');c.type='checkbox';c.checked=i.h;c.setAttribute('aria-label','Hecho');c.onchange=function(){i.h=c.checked;touch(i);save()};d.appendChild(c);
+   var b=el('div','b');b.appendChild(el('div','p',i.p));b.appendChild(el('div','m',[i.t==tab?'':i.t,i.k,fd(i.f),i.d].filter(Boolean).join(' · ')));
+   var fi=el('input','fd');fi.type='date';fi.value=i.f||'';fi.title='Fecha';fi.onchange=function(){i.f=fi.value;touch(i);save()};b.appendChild(fi);d.appendChild(b);
+   var x=el('button','x','×');x.setAttribute('aria-label','Borrar');x.onclick=function(){i.x=true;touch(i);save()};d.appendChild(x);w.appendChild(d)})}
+ r.appendChild(w);
+ var bar=el('div','bar');var a=el('button','btn pri','+ Agregar plan');a.onclick=addForm;var sh=el('button','btn','Compartir');sh.onclick=shareForm;bar.appendChild(a);bar.appendChild(sh);r.appendChild(bar)}
+render();sync();setInterval(function(){if(!document.hidden&&!document.querySelector('.sheet'))sync()},4000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
+</script></body></html>
