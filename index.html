@@ -54,7 +54,7 @@ h1{font-size:30px;font-weight:800;letter-spacing:-.02em;background:linear-gradie
 .btn.pri,.bar .btn{background:linear-gradient(90deg,#1a56ff,#7a3cff);border:0;color:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(60,70,255,.3)}
 .sheet .btn{box-shadow:none}.sheet .btn:not(.pri){background:#fff;color:var(--ink);border:1px solid #d9dbe6}
 .f{border-radius:22px 22px 0 0}
-.nav button{padding:9px 6px;font-size:14px}.nav{gap:2px}</style></head><body><div id="root"></div><script>
+.nav button{padding:9px 6px;font-size:14px}.nav{gap:2px}.btn.pri,.bar .btn{background:#111;box-shadow:0 4px 12px rgba(0,0,0,.18)}.chip.on{background:#111;border-color:#111}.row input[type=checkbox]:checked{background:#111;border-color:#111}</style></head><body><div id="root"></div><script>
 var DEFAULT_ID='planesdp7q3k9x2m5w8e4r1t6y',API='https://textdb.dev/api/data/',LS='planes_dp_v2',LSID='planes_dp_id',TIPOS=['Restaurante','Película','Actividad'],BASE=TIPOS.slice(),PL={Restaurante:'Restaurantes',Película:'Películas',Actividad:'Actividades'};
 function pl(t){return PL[t]||t}
 function types(){var o=BASE.slice();S.items.forEach(function(i){if(!i.x&&i.t&&o.indexOf(i.t)<0)o.push(i.t)});return o}
